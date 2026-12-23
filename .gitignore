@@ -1,0 +1,31 @@
+# Build output (one folder per CMake preset)
+/debug/
+/release/
+
+# Link to the whole MCUXpresso SDK (about 15 GB). No trailing slash: it must match a link too.
+/__repo__
+
+# Written by the MCUXpresso tools, with absolute paths of one PC
+/cfg_tools/
+/mcux_include.json*
+/CMakeUserPresets.json
+
+# Logs and captured data (adc_*.csv, ltc_*.csv)
+*.log
+*.csv
+*.csv.part
+
+# Data sheets: the makers' documents, not ours to hand out (README.md says which)
+/*.pdf
+
+# Python
+__pycache__/
+*.pyc
+
+# tools/dist: only the zip that is handed out; the folder next to it has the same content
+/tools/dist/*
+!/tools/dist/vcom-portable.zip
+
+# Working notes, design documents, plans and the snapshots taken before this project used git
+/.superpowers/
+/docs/superpowers/

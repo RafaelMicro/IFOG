@@ -1,0 +1,79 @@
+{
+  "version": 7,
+  "cmakeMinimumRequired": {
+    "major": 3
+  },
+  "configurePresets": [
+    {
+      "name": "mcux-env",
+      "displayName": "mcux-env",
+      "description": "Where the MCUXpresso SDK and tools are: the default folders in the Windows user folder. Change the paths when yours are elsewhere.",
+      "hidden": true,
+      "environment": {
+        "ARMGCC_DIR": "$penv{USERPROFILE}/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-mingw-w64-x86_64-arm-none-eabi",
+        "MCUX_VENV_PATH": "$penv{USERPROFILE}/.mcuxpressotools/.mcux-venv-3.12/Scripts",
+        "PATH": "$env{MCUX_VENV_PATH}${pathListSep}$penv{PATH}",
+        "POSTPROCESS_UTILITY": "$penv{USERPROFILE}/.mcuxpressotools/mcux-fixelf-14.2.3/mcux-fixelf.exe"
+      },
+      "cacheVariables": {
+        "SdkRootDirPath": "$penv{USERPROFILE}/mcuxpresso/mcuxsdk/mcuxsdk"
+      }
+    },
+    {
+      "name": "debug",
+      "displayName": "debug",
+      "inherits": "mcux-env",
+      "generator": "Ninja",
+      "binaryDir": "${fileDir}//${presetName}",
+      "cacheVariables": {
+        "APP_DIR": {
+          "value": "${fileDir}",
+          "type": "PATH"
+        },
+        "CMAKE_BUILD_TYPE": "debug",
+        "CONFIG_TOOLCHAIN": "armgcc",
+        "CMAKE_RUNTIME_OUTPUT_DIRECTORY": "$env{binaryDir}",
+        "CMAKE_LIBRARY_OUTPUT_DIRECTORY": "$env{binaryDir}",
+        "CMAKE_ARCHIVE_OUTPUT_DIRECTORY": "$env{binaryDir}",
+        "WEST": "TRUE",
+        "board": "lpcxpresso55s28",
+        "PrjRootDirPath": "${fileDir}//",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
+    },
+    {
+      "name": "release",
+      "displayName": "release",
+      "inherits": "mcux-env",
+      "generator": "Ninja",
+      "binaryDir": "${fileDir}//${presetName}",
+      "cacheVariables": {
+        "APP_DIR": {
+          "type": "PATH",
+          "value": "${fileDir}"
+        },
+        "CMAKE_BUILD_TYPE": "release",
+        "CONFIG_TOOLCHAIN": "armgcc",
+        "CMAKE_RUNTIME_OUTPUT_DIRECTORY": "$env{binaryDir}",
+        "CMAKE_LIBRARY_OUTPUT_DIRECTORY": "$env{binaryDir}",
+        "CMAKE_ARCHIVE_OUTPUT_DIRECTORY": "$env{binaryDir}",
+        "WEST": "TRUE",
+        "board": "lpcxpresso55s28",
+        "PrjRootDirPath": "${fileDir}//",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "debug",
+      "displayName": "debug",
+      "configurePreset": "debug"
+    },
+    {
+      "name": "release",
+      "displayName": "release",
+      "configurePreset": "release"
+    }
+  ]
+}

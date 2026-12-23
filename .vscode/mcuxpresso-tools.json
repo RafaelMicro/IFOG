@@ -1,0 +1,16 @@
+{
+  "version": "26.10.1",
+  "toolchainPath": "${userHome}/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-mingw-w64-x86_64-arm-none-eabi",
+  "linkedProjects": [],
+  "trustZoneType": "none",
+  "multicoreType": "none",
+  "projectType": "sdk-v2-freestanding",
+  "projectName": "lpcxpresso55s28_dev_cdc_vcom_bm",
+  "sdk": {
+    "path": "${userHome}/mcuxpresso/mcuxsdk",
+    "version": "26.6.1",
+    "boardId": "lpcxpresso55s28",
+    "deviceId": "LPC55S28",
+    "coreId": "cm33_core0"
+  }
+}
